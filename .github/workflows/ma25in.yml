@@ -1,0 +1,38 @@
+
+matrix:
+  include:
+    - name: i386
+      packages: nix
+      shell-args: ''
+      cmake-args: >-
+        -DGTASA_PORT_WINDOW=sdl2
+        -DGTASA_PORT_RENDERER=gles2
+        -DGTASA_PORT_VULKAN=on
+        -DGTASA_PORT_AUDIO=openal
+        -DGTASA_PORT_USERTRACKS=ffmpeg
+        -DGTASA_PORT_MOVIES=ffmpeg
+      machine: 'Intel 80386'
+      render-check: true
+      vulkan: true
+
+    - name: i386 headless
+      packages: nix
+      shell-args: ''
+      cmake-args: -DGTASA_PORT_WINDOW=headless
+      machine: 'Intel 80386'
+      render-check: false
+
+    - name: i386, Ubuntu's packages
+      packages: apt
+      apt-arch: i386
+      cmake-args: >-
+        -DGTASA_PORT_WINDOW=sdl2
+        -DGTASA_PORT_RENDERER=gles2
+        -DGTASA_PORT_VULKAN=on
+        -DGTASA_PORT_AUDIO=openal
+        -DGTASA_PORT_USERTRACKS=ffmpeg
+        -DGTASA_PORT_MOVIES=ffmpeg
+      machine: 'Intel 80386'
+      render-check: true
+      vulkan: true
+      container: ubuntu:24.04
